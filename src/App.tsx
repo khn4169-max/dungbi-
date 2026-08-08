@@ -15,6 +15,7 @@ import { TicketModal } from './components/TicketModal';
 import { HistoryDrawer } from './components/HistoryDrawer';
 import { ContactModal } from './components/ContactModal';
 import { StatsCard } from './components/StatsCard';
+import { CommentSection } from './components/CommentSection';
 import {
   Dices,
   Sparkles,
@@ -519,6 +520,9 @@ export default function App() {
 
         {/* Statistics Component */}
         <StatsCard />
+
+        {/* Real-time Community Comments */}
+        <CommentSection />
 
         {/* Color Legend Footer */}
         <div className="bg-white/60 dark:bg-slate-900/60 border border-slate-200/60 dark:border-slate-800/60 rounded-2xl p-4 text-xs text-slate-500 dark:text-slate-400 flex flex-wrap items-center justify-around gap-2">

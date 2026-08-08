@@ -18,10 +18,10 @@ const COLOR_OPTIONS = [
 ];
 
 const PRESETS: { id: TemplatePreset; label: string; desc: string }[] = [
+  { id: 'lotto', label: 'Lotto Generator', desc: 'Main lotto luck generator layout' },
   { id: 'landing', label: 'Landing Page', desc: 'Hero section, feature grid & footer' },
   { id: 'portfolio', label: 'Portfolio', desc: 'Personal bio & project cards' },
   { id: 'blog', label: 'Blog Layout', desc: 'Clean article list & typography' },
-  { id: 'starter', label: 'Minimal Card', desc: 'Centered card container layout' },
 ];
 
 export const TemplateControls: React.FC<TemplateControlsProps> = ({
