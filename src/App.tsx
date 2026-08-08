@@ -226,25 +226,25 @@ export default function App() {
             <div className="space-y-2">
               <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/30 text-xs font-bold">
                 <Sparkles className="w-3.5 h-3.5" />
-                <span>오늘의 행운 추첨기</span>
+                <span>원클릭 행운 번호 추첨</span>
               </div>
               <h2 className="text-2xl md:text-3xl font-black tracking-tight leading-tight">
-                다크/라이트 테마 지원 <br className="hidden sm:inline" />
+                버튼 하나로 완성하는 <br className="hidden sm:inline" />
                 행운의 로또 번호 자동 추출
               </h2>
               <p className="text-xs md:text-sm text-indigo-200">
-                원하는 고정수/제외수와 생성 모드를 선택하여 최고의 당첨 조합을 완성하세요.
+                버튼을 누르면 6/45 당첨 번호 세트가 즉시 자동 생성됩니다.
               </p>
             </div>
 
-            {/* Quick Action Button */}
+            {/* Prominent One-Click Generate Button */}
             <button
               onClick={handleGenerate}
               disabled={isGenerating}
-              className="w-full md:w-auto bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 font-black text-base py-4 px-8 rounded-2xl shadow-lg shadow-amber-500/30 transform active:scale-95 transition-all flex items-center justify-center gap-2"
+              className="w-full md:w-auto bg-gradient-to-r from-amber-400 via-amber-500 to-amber-400 hover:from-amber-300 hover:to-amber-400 text-slate-950 font-black text-lg py-4 px-9 rounded-2xl shadow-xl shadow-amber-500/40 transform hover:scale-105 active:scale-95 transition-all flex items-center justify-center gap-3 border-2 border-amber-300"
             >
-              <Dices className={`w-6 h-6 ${isGenerating ? 'animate-spin' : ''}`} />
-              <span>번호 생성하기</span>
+              <Dices className={`w-7 h-7 ${isGenerating ? 'animate-spin text-indigo-900' : 'text-slate-900'}`} />
+              <span>✨ 로또 번호 뽑기</span>
             </button>
           </div>
         </div>
