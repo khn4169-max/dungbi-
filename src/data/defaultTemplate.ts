@@ -53,11 +53,16 @@ export function generateHtmlTemplate(config: TemplateConfig): string {
         </div>
       </div>
 
-      <!-- Dark / Light Theme Mode Switcher -->
-      <button id="themeToggle" class="flex items-center gap-2 px-3 py-1.5 rounded-full border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-semibold transition-all">
-        <span id="themeIcon">☀️</span>
-        <span id="themeText">라이트 모드</span>
-      </button>
+      <!-- Dark / Light Theme Mode Switcher & Contact Button -->
+      <div class="flex items-center gap-2">
+        <button onclick="openContactModal()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-rose-200 dark:border-rose-900 bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 hover:bg-rose-100 text-xs font-semibold transition-all">
+          ✉️ <span>제휴 문의</span>
+        </button>
+        <button id="themeToggle" class="flex items-center gap-2 px-3 py-1.5 rounded-full border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-semibold transition-all">
+          <span id="themeIcon">☀️</span>
+          <span id="themeText">라이트 모드</span>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -265,9 +270,118 @@ export function generateHtmlTemplate(config: TemplateConfig): string {
       alert('최근 생성 결과가 클립보드 및 로컬 환경에 자동 기록됩니다.');
     }
 
+    function openContactModal() {
+      document.getElementById('contactModal').classList.remove('hidden');
+    }
+
+    function closeContactModal() {
+      document.getElementById('contactModal').classList.add('hidden');
+    }
+
+    async function handleFormspreeSubmit(event) {
+      event.preventDefault();
+      const statusEl = document.getElementById('contactStatus');
+      const submitBtn = document.getElementById('contactSubmitBtn');
+      const formId = document.getElementById('formspreeIdInput').value.trim() || 'mbjnanor';
+
+      statusEl.className = 'text-xs p-2.5 rounded-xl bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300';
+      statusEl.innerText = '전송 중입니다...';
+      submitBtn.disabled = true;
+
+      try {
+        const response = await fetch('https://formspree.io/f/' + formId, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({
+            companyName: document.getElementById('contactCompany').value,
+            contactName: document.getElementById('contactName').value,
+            email: document.getElementById('contactEmail').value,
+            phone: document.getElementById('contactPhone').value,
+            category: document.getElementById('contactCategory').value,
+            message: document.getElementById('contactMessage').value,
+            _subject: '[제휴문의] ' + document.getElementById('contactCompany').value
+          })
+        });
+
+        if (response.ok) {
+          statusEl.className = 'text-xs p-2.5 rounded-xl bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300 font-bold';
+          statusEl.innerText = '✅ 제휴 문의가 성공적으로 전달되었습니다! 담당자가 곧 연락드리겠습니다.';
+          event.target.reset();
+        } else {
+          statusEl.className = 'text-xs p-2.5 rounded-xl bg-rose-50 text-rose-700 dark:bg-rose-950 dark:text-rose-300';
+          statusEl.innerText = '❌ 전송에 실패했습니다. Formspree Form ID를 확인해 주세요.';
+        }
+      } catch (err) {
+        statusEl.className = 'text-xs p-2.5 rounded-xl bg-rose-50 text-rose-700 dark:bg-rose-950 dark:text-rose-300';
+        statusEl.innerText = '❌ 네트워크 오류가 발생했습니다.';
+      } finally {
+        submitBtn.disabled = false;
+      }
+    }
+
     // Auto generate on load
     window.addEventListener('DOMContentLoaded', generateNumbers);
   </script>
+
+  <!-- Formspree Contact Modal -->
+  <div id="contactModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+    <div className="relative w-full max-w-lg bg-white dark:bg-slate-900 rounded-3xl p-6 shadow-2xl border border-slate-200 dark:border-slate-800 space-y-4">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
+        <h3 class="text-base font-bold flex items-center gap-2">✉️ 제휴 & 비즈니스 문의</h3>
+        <button onclick="closeContactModal()" class="text-slate-400 hover:text-slate-600 font-bold p-1">✕</button>
+      </div>
+
+      <form onsubmit="handleFormspreeSubmit(event)" class="space-y-3">
+        <div id="contactStatus" class="empty:hidden"></div>
+
+        <div class="text-[11px] bg-slate-50 dark:bg-slate-800 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700">
+          <label class="font-bold block mb-1">Formspree ID 설정</label>
+          <input type="text" id="formspreeIdInput" value="mbjnanor" placeholder="예: mbjnanor" class="w-full p-1.5 text-xs rounded border border-slate-300 dark:border-slate-600 dark:bg-slate-900" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-xs font-semibold mb-1">회사/단체명 *</label>
+            <input type="text" id="contactCompany" required class="w-full p-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 dark:bg-slate-800" placeholder="(주)제휴업체" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1">담당자 성함 *</label>
+            <input type="text" id="contactName" required class="w-full p-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 dark:bg-slate-800" placeholder="홍길동" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-xs font-semibold mb-1">이메일 *</label>
+            <input type="email" id="contactEmail" required class="w-full p-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 dark:bg-slate-800" placeholder="contact@company.com" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1">연락처</label>
+            <input type="tel" id="contactPhone" class="w-full p-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 dark:bg-slate-800" placeholder="010-0000-0000" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold mb-1">문의 유형</label>
+          <select id="contactCategory" class="w-full p-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 dark:bg-slate-800">
+            <option value="사업 제휴">사업 제휴</option>
+            <option value="광고 및 마케팅">광고 및 마케팅</option>
+            <option value="콘텐츠 및 데이터 제휴">콘텐츠 및 데이터 제휴</option>
+            <option value="기타 문의">기타 문의</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold mb-1">상세 내용 *</label>
+          <textarea id="contactMessage" required rows="3" class="w-full p-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 dark:bg-slate-800 resize-none" placeholder="제휴 및 문의 상세 내용을 적어주세요."></textarea>
+        </div>
+
+        <button type="submit" id="contactSubmitBtn" class="w-full py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs rounded-xl transition-all shadow">
+          Formspree로 제휴 문의 전송하기
+        </button>
+      </form>
+    </div>
+  </div>
 </body>
 </html>`;
 }

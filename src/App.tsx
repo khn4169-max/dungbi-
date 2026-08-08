@@ -13,6 +13,7 @@ import { Header } from './components/Header';
 import { LottoBall } from './components/LottoBall';
 import { TicketModal } from './components/TicketModal';
 import { HistoryDrawer } from './components/HistoryDrawer';
+import { ContactModal } from './components/ContactModal';
 import { StatsCard } from './components/StatsCard';
 import {
   Dices,
@@ -67,6 +68,7 @@ export default function App() {
 
   const [isTicketOpen, setIsTicketOpen] = useState<boolean>(false);
   const [isHistoryOpen, setIsHistoryOpen] = useState<boolean>(false);
+  const [isContactOpen, setIsContactOpen] = useState<boolean>(false);
   const [copiedAll, setCopiedAll] = useState<boolean>(false);
   const [savedSuccess, setSavedSuccess] = useState<boolean>(false);
 
@@ -211,6 +213,7 @@ export default function App() {
         onOpenHistory={() => setIsHistoryOpen(true)}
         historyCount={history.length}
         onOpenTicketView={() => setIsTicketOpen(true)}
+        onOpenContact={() => setIsContactOpen(true)}
       />
 
       {/* Main Container */}
@@ -557,10 +560,25 @@ export default function App() {
         />
       )}
 
+      {/* Contact Partnership Modal (Formspree) */}
+      <ContactModal
+        isOpen={isContactOpen}
+        onClose={() => setIsContactOpen(false)}
+      />
+
       {/* Footer */}
       <footer className="mt-auto border-t border-slate-200 dark:border-slate-800 py-6 text-center text-xs text-slate-400 dark:text-slate-500">
         <p>&copy; {new Date().getFullYear()} 행운의 로또6/45 번호 자동 추천기. All rights reserved.</p>
-        <p className="mt-1 text-[11px]">건전한 복권 문화를 응원합니다. 과도한 몰입을 피해주세요.</p>
+        <div className="mt-2 flex items-center justify-center gap-3">
+          <span className="text-[11px]">건전한 복권 문화를 응원합니다. 과도한 몰입을 피해주세요.</span>
+          <span className="text-slate-300 dark:text-slate-700">•</span>
+          <button
+            onClick={() => setIsContactOpen(true)}
+            className="text-indigo-600 dark:text-indigo-400 hover:underline font-semibold text-[11px]"
+          >
+            제휴/광고 문의
+          </button>
+        </div>
       </footer>
     </div>
   );

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Sun, Moon, Sparkles, Download, Copy, Check, History, Share2, Ticket } from 'lucide-react';
+import { Sun, Moon, Sparkles, Download, Copy, Check, History, Share2, Ticket, Mail } from 'lucide-react';
 import { ThemeMode } from '../types';
 
 interface HeaderProps {
@@ -11,6 +11,7 @@ interface HeaderProps {
   onOpenHistory: () => void;
   historyCount: number;
   onOpenTicketView: () => void;
+  onOpenContact?: () => void;
 }
 
 export const Header: React.FC<HeaderProps> = ({
@@ -22,6 +23,7 @@ export const Header: React.FC<HeaderProps> = ({
   onOpenHistory,
   historyCount,
   onOpenTicketView,
+  onOpenContact,
 }) => {
   return (
     <header className="sticky top-0 z-40 backdrop-blur-md bg-white/90 dark:bg-slate-900/90 border-b border-slate-200 dark:border-slate-800 transition-colors duration-200 shadow-sm">
@@ -46,6 +48,18 @@ export const Header: React.FC<HeaderProps> = ({
 
         {/* Action Controls */}
         <div className="flex items-center gap-2">
+          {/* Contact Inquiry Button */}
+          {onOpenContact && (
+            <button
+              onClick={onOpenContact}
+              className="p-2 rounded-xl border border-rose-200 dark:border-rose-900/50 bg-rose-50 dark:bg-rose-950/40 hover:bg-rose-100 dark:hover:bg-rose-900/60 text-rose-700 dark:text-rose-300 text-xs font-semibold transition-all flex items-center gap-1.5"
+              title="제휴 문의 보내기"
+            >
+              <Mail className="w-4 h-4 text-rose-600 dark:text-rose-400" />
+              <span className="hidden md:inline">제휴 문의</span>
+            </button>
+          )}
+
           {/* History Drawer Trigger */}
           <button
             onClick={onOpenHistory}
