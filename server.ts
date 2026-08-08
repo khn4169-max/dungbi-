@@ -243,8 +243,21 @@ Follow these constraints strictly:
 
 async function startServer() {
   const distPath = path.join(process.cwd(), "dist");
-  
-  if (process.env.NODE_ENV !== "production") {
+  const hasDistIndex = fs.existsSync(path.join(distPath, "index.html"));
+  const isProduction = process.env.NODE_ENV === "production" || hasDistIndex;
+
+  if (isProduction) {
+    app.use(express.static(distPath));
+    app.get("*", (req, res, next) => {
+      if (req.originalUrl.startsWith("/api/")) return next();
+      const indexPath = path.join(distPath, "index.html");
+      if (fs.existsSync(indexPath)) {
+        res.sendFile(indexPath);
+      } else {
+        res.status(404).send("Page not found");
+      }
+    });
+  } else {
     const vite = await createViteServer({
       server: { middlewareMode: true },
       appType: "spa",
@@ -266,11 +279,6 @@ async function startServer() {
         vite.ssrFixStacktrace(e as Error);
         next(e);
       }
-    });
-  } else {
-    app.use(express.static(distPath));
-    app.get("*", (req, res) => {
-      res.sendFile(path.join(distPath, "index.html"));
     });
   }
 
