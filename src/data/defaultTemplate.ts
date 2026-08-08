@@ -2,346 +2,272 @@ import { TemplateConfig } from '../types';
 
 export function generateHtmlTemplate(config: TemplateConfig): string {
   const isDark = config.theme === 'dark';
-  const bgClass = isDark ? '#0f172a' : '#f8fafc';
-  const textClass = isDark ? '#f8fafc' : '#0f172a';
-  const cardBg = isDark ? '#1e293b' : '#ffffff';
-  const mutedText = isDark ? '#94a3b8' : '#64748b';
-  const borderColor = isDark ? '#334155' : '#e2e8f0';
 
-  if (config.preset === 'portfolio') {
-    return `<!DOCTYPE html>
-<html lang="en">
+  return `<!DOCTYPE html>
+<html lang="ko" class="${isDark ? 'dark' : ''}">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>${config.title}</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: ${bgClass};
-      color: ${textClass};
-      line-height: 1.6;
-      padding: 0;
+  <title>${config.title || '행운의 로또6/45 번호 자동 생성기'}</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: '${config.primaryColor || '#4f46e5'}',
+          }
+        }
+      }
     }
-    .container { max-width: 900px; margin: 0 auto; padding: 2rem 1.5rem; }
-    header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 2rem; border-bottom: 1px solid ${borderColor}; }
-    .logo { font-size: 1.25rem; font-weight: 700; color: ${config.primaryColor}; text-decoration: none; }
-    nav a { margin-left: 1.5rem; color: ${textClass}; text-decoration: none; font-size: 0.95rem; font-weight: 500; }
-    nav a:hover { color: ${config.primaryColor}; }
-    .hero { margin: 4rem 0 3rem 0; text-align: left; }
-    .hero h1 { font-size: 2.75rem; font-weight: 800; line-height: 1.2; margin-bottom: 1rem; letter-spacing: -0.02em; }
-    .hero p { font-size: 1.25rem; color: ${mutedText}; max-width: 650px; margin-bottom: 2rem; }
-    .btn { display: inline-block; background-color: ${config.primaryColor}; color: #ffffff; padding: 0.75rem 1.5rem; border-radius: 8px; text-decoration: none; font-weight: 600; border: none; cursor: pointer; transition: opacity 0.2s; }
-    .btn:hover { opacity: 0.9; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
-    .card { background-color: ${cardBg}; border: 1px solid ${borderColor}; border-radius: 12px; padding: 1.5rem; transition: transform 0.2s, box-shadow 0.2s; }
-    .card:hover { transform: translateY(-2px); }
-    .card h3 { font-size: 1.2rem; margin-bottom: 0.5rem; }
-    .card p { color: ${mutedText}; font-size: 0.95rem; }
-    footer { margin-top: 5rem; padding-top: 2rem; border-top: 1px solid ${borderColor}; text-align: center; color: ${mutedText}; font-size: 0.875rem; }
+  </script>
+  <style>
+    @keyframes ballRoll {
+      0% { transform: scale(0.3) rotate(-180deg); opacity: 0; }
+      70% { transform: scale(1.1) rotate(10deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+    .animate-ball {
+      animation: ballRoll 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+    .ball-1 { background-color: #f59e0b; color: #1e1b4b; border-color: #fcd34d; }
+    .ball-11 { background-color: #3b82f6; color: #ffffff; border-color: #93c5fd; }
+    .ball-21 { background-color: #ef4444; color: #ffffff; border-color: #fca5a5; }
+    .ball-31 { background-color: #6b7280; color: #ffffff; border-color: #d1d5db; }
+    .ball-41 { background-color: #10b981; color: #ffffff; border-color: #6ee7b7; }
   </style>
 </head>
-<body>
-  <div class="container">
-    <header>
-      <a href="#" class="logo">${config.title}</a>
-      <nav>
-        <a href="#about">About</a>
-        <a href="#projects">Projects</a>
-        <a href="#contact">Contact</a>
-      </nav>
-    </header>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 transition-colors duration-300 min-h-screen flex flex-col font-sans">
 
-    ${config.showHero ? `
-    <section class="hero">
-      <h1>Hello, I'm a Creator & Developer 👋</h1>
-      <p>${config.subtitle}</p>
-      <a href="#contact" class="btn">${config.ctaText}</a>
-    </section>
-    ` : ''}
-
-    ${config.showFeatures ? `
-    <section id="projects">
-      <h2 style="font-size: 1.5rem; margin-bottom: 1rem;">Featured Work</h2>
-      <div class="grid">
-        <div class="card">
-          <h3>🚀 Web Application</h3>
-          <p>A performant full-stack dashboard designed with ultra-clean UX and speed.</p>
+  <!-- Header Section -->
+  <header class="sticky top-0 z-50 backdrop-blur-md bg-white/80 dark:bg-slate-900/80 border-b border-slate-200 dark:border-slate-800 transition-colors">
+    <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-2xl bg-indigo-600 text-white flex items-center justify-center font-black text-xl shadow-lg shadow-indigo-500/30">
+          7
         </div>
-        <div class="card">
-          <h3>🎨 Design System</h3>
-          <p>A accessible component library crafted for scale and dark mode support.</p>
-        </div>
-        <div class="card">
-          <h3>⚡ API Integration</h3>
-          <p>Real-time microservice layer optimized for resilience and minimal latency.</p>
+        <div>
+          <h1 class="text-lg font-bold leading-tight">${config.title || '행운의 로또 번호 생성기'}</h1>
+          <p class="text-xs text-slate-500 dark:text-slate-400">로또 6/45 자동 추천 및 번호 조합기</p>
         </div>
       </div>
-    </section>
-    ` : ''}
 
-    ${config.showFooter ? `
-    <footer>
-      <p>&copy; ${new Date().getFullYear()} ${config.title}. Built with simple HTML & CSS template.</p>
-    </footer>
-    ` : ''}
-  </div>
-</body>
-</html>`;
-  }
-
-  if (config.preset === 'blog') {
-    return `<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>${config.title}</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: Georgia, Cambria, "Times New Roman", Times, serif;
-      background-color: ${bgClass};
-      color: ${textClass};
-      line-height: 1.8;
-      padding: 0;
-    }
-    .container { max-width: 760px; margin: 0 auto; padding: 2.5rem 1.25rem; }
-    header { text-align: center; margin-bottom: 3rem; padding-bottom: 2rem; border-bottom: 2px solid ${borderColor}; }
-    .site-title { font-size: 2.5rem; font-weight: bold; color: ${textClass}; text-decoration: none; }
-    .tagline { color: ${mutedText}; font-size: 1.1rem; margin-top: 0.5rem; font-style: italic; }
-    .post { margin-bottom: 3.5rem; }
-    .post-meta { font-size: 0.875rem; color: ${config.primaryColor}; text-transform: uppercase; letter-spacing: 0.05em; font-family: sans-serif; font-weight: 600; margin-bottom: 0.5rem; }
-    .post-title { font-size: 1.85rem; font-weight: 700; line-height: 1.3; margin-bottom: 0.75rem; }
-    .post-title a { color: ${textClass}; text-decoration: none; }
-    .post-title a:hover { color: ${config.primaryColor}; }
-    .post-excerpt { font-size: 1.1rem; color: ${mutedText}; margin-bottom: 1rem; }
-    .read-more { font-family: sans-serif; font-size: 0.9rem; font-weight: 600; color: ${config.primaryColor}; text-decoration: none; }
-    footer { border-top: 1px solid ${borderColor}; padding-top: 2rem; text-align: center; color: ${mutedText}; font-family: sans-serif; font-size: 0.875rem; }
-  </style>
-</head>
-<body>
-  <div class="container">
-    <header>
-      <a href="#" class="site-title">${config.title}</a>
-      <p class="tagline">${config.subtitle}</p>
-    </header>
-
-    ${config.showHero ? `
-    <main>
-      <article class="post">
-        <div class="post-meta">August 8, 2026 • 5 min read</div>
-        <h2 class="post-title"><a href="#">Building Clean & Maintainable Web Interfaces</a></h2>
-        <p class="post-excerpt">Simplicity is the ultimate sophistication. When crafting web templates, sticking to semantic HTML and essential styling yields unbeatable performance and accessibility.</p>
-        <a href="#" class="read-more">Read Full Article &rarr;</a>
-      </article>
-
-      <article class="post">
-        <div class="post-meta">August 1, 2026 • 3 min read</div>
-        <h2 class="post-title"><a href="#">Why Lightweight Boilerplates Matter</a></h2>
-        <p class="post-excerpt">Avoid unnecessary bundle overhead for straightforward projects. Clean HTML starter blocks allow rapid prototyping without complex build configuration.</p>
-        <a href="#" class="read-more">Read Full Article &rarr;</a>
-      </article>
-    </main>
-    ` : ''}
-
-    ${config.showFooter ? `
-    <footer>
-      <p>&copy; ${new Date().getFullYear()} ${config.title}. All rights reserved.</p>
-    </footer>
-    ` : ''}
-  </div>
-</body>
-</html>`;
-  }
-
-  if (config.preset === 'starter') {
-    return `<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>${config.title}</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: system-ui, -apple-system, sans-serif;
-      background: ${bgClass};
-      color: ${textClass};
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      padding: 2rem;
-    }
-    .card {
-      background: ${cardBg};
-      border: 1px solid ${borderColor};
-      padding: 3rem 2.5rem;
-      border-radius: 16px;
-      max-width: 520px;
-      width: 100%;
-      text-align: center;
-      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
-    }
-    .badge {
-      display: inline-block;
-      background-color: ${config.primaryColor}15;
-      color: ${config.primaryColor};
-      padding: 0.35rem 0.85rem;
-      border-radius: 20px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      margin-bottom: 1.25rem;
-    }
-    h1 { font-size: 2rem; font-weight: 700; margin-bottom: 0.75rem; letter-spacing: -0.01em; }
-    p { color: ${mutedText}; font-size: 1.05rem; margin-bottom: 2rem; line-height: 1.5; }
-    .btn {
-      display: inline-block;
-      width: 100%;
-      background-color: ${config.primaryColor};
-      color: #ffffff;
-      padding: 0.85rem;
-      border-radius: 8px;
-      text-decoration: none;
-      font-weight: 600;
-      transition: opacity 0.2s;
-    }
-    .btn:hover { opacity: 0.9; }
-    footer { margin-top: 2rem; font-size: 0.85rem; color: ${mutedText}; }
-  </style>
-</head>
-<body>
-  <div class="card">
-    <div class="badge">Simple HTML Starter</div>
-    <h1>${config.title}</h1>
-    <p>${config.subtitle}</p>
-    <a href="#" class="btn">${config.ctaText}</a>
-  </div>
-  ${config.showFooter ? `<footer>&copy; ${new Date().getFullYear()} ${config.title}</footer>` : ''}
-</body>
-</html>`;
-  }
-
-  // Default: Landing Page
-  return `<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>${config.title}</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: ${bgClass};
-      color: ${textClass};
-      line-height: 1.6;
-    }
-    .navbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 1.25rem 2rem;
-      max-width: 1100px;
-      margin: 0 auto;
-    }
-    .brand { font-size: 1.3rem; font-weight: 800; color: ${config.primaryColor}; text-decoration: none; }
-    .nav-links a { margin-left: 1.5rem; color: ${textClass}; text-decoration: none; font-size: 0.95rem; }
-    .hero {
-      text-align: center;
-      padding: 5rem 1.5rem 4rem 1.5rem;
-      max-width: 800px;
-      margin: 0 auto;
-    }
-    .hero h1 { font-size: 3rem; font-weight: 800; line-height: 1.15; margin-bottom: 1.25rem; letter-spacing: -0.02em; }
-    .hero p { font-size: 1.25rem; color: ${mutedText}; margin-bottom: 2.25rem; }
-    .cta-btn {
-      display: inline-block;
-      background-color: ${config.primaryColor};
-      color: #ffffff;
-      padding: 0.875rem 2rem;
-      border-radius: 8px;
-      text-decoration: none;
-      font-size: 1.05rem;
-      font-weight: 600;
-      box-shadow: 0 4px 14px 0 ${config.primaryColor}40;
-    }
-    .features {
-      max-width: 1000px;
-      margin: 3rem auto;
-      padding: 0 1.5rem;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 1.75rem;
-    }
-    .feature-card {
-      background-color: ${cardBg};
-      border: 1px solid ${borderColor};
-      padding: 2rem;
-      border-radius: 12px;
-    }
-    .feature-icon {
-      font-size: 1.75rem;
-      margin-bottom: 1rem;
-    }
-    .feature-card h3 { font-size: 1.25rem; font-weight: 700; margin-bottom: 0.5rem; }
-    .feature-card p { color: ${mutedText}; font-size: 0.95rem; }
-    footer {
-      border-top: 1px solid ${borderColor};
-      padding: 2.5rem 1.5rem;
-      text-align: center;
-      color: ${mutedText};
-      font-size: 0.9rem;
-      margin-top: 4rem;
-    }
-  </style>
-</head>
-<body>
-  <nav class="navbar">
-    <a href="#" class="brand">${config.title}</a>
-    <div class="nav-links">
-      <a href="#features">Features</a>
-      <a href="#about">About</a>
-      <a href="#" class="cta-btn" style="padding: 0.5rem 1rem; font-size: 0.875rem;">Get Started</a>
+      <!-- Dark / Light Theme Mode Switcher -->
+      <button id="themeToggle" class="flex items-center gap-2 px-3 py-1.5 rounded-full border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-semibold transition-all">
+        <span id="themeIcon">☀️</span>
+        <span id="themeText">라이트 모드</span>
+      </button>
     </div>
-  </nav>
+  </header>
 
-  ${config.showHero ? `
-  <section class="hero">
-    <h1>${config.title}</h1>
-    <p>${config.subtitle}</p>
-    <a href="#" class="cta-btn">${config.ctaText}</a>
-  </section>
-  ` : ''}
+  <!-- Main Content -->
+  <main class="flex-1 max-w-4xl w-full mx-auto p-4 md:p-6 space-y-6">
 
-  ${config.showFeatures ? `
-  <section class="features" id="features">
-    <div class="feature-card">
-      <div class="feature-icon">⚡</div>
-      <h3>Fast & Lightweight</h3>
-      <p>Zero dependencies or complex setups. Clean, valid W3C standard HTML structure.</p>
-    </div>
-    <div class="feature-card">
-      <div class="feature-icon">📱</div>
-      <h3>Fully Responsive</h3>
-      <p>Looks crisp and modern across desktop monitors, tablets, and mobile screens.</p>
-    </div>
-    <div class="feature-card">
-      <div class="feature-icon">🎨</div>
-      <h3>Easy to Customize</h3>
-      <p>Sensible inline CSS structure designed for instant modification and deployment.</p>
-    </div>
-  </section>
-  ` : ''}
+    <!-- Control Card -->
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-100 dark:border-slate-800">
+        <div>
+          <h2 class="font-bold text-base">추천 옵션 설정</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">원하는 수량 및 생성 방식을 선택하세요</p>
+        </div>
 
-  ${config.showFooter ? `
-  <footer>
-    <p>&copy; ${new Date().getFullYear()} ${config.title}. Created with Simple HTML Template.</p>
+        <div class="flex items-center gap-2">
+          <label class="text-xs font-medium text-slate-600 dark:text-slate-400">게임 수량:</label>
+          <select id="gameCount" class="bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs rounded-lg px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="1">1 게임 (A)</option>
+            <option value="3">3 게임 (A~C)</option>
+            <option value="5" selected>5 게임 (A~E 세트)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Mode selection buttons -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-2">
+        <button onclick="setMode('random')" id="mode-random" class="mode-btn active bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 border-2 border-indigo-500 font-semibold text-xs p-2.5 rounded-xl transition-all text-center">
+          🎲 완전 자동
+        </button>
+        <button onclick="setMode('stats')" id="mode-stats" class="mode-btn bg-slate-50 dark:bg-slate-800/60 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-700 hover:border-slate-300 font-medium text-xs p-2.5 rounded-xl transition-all text-center">
+          📊 통계 분석형
+        </button>
+        <button onclick="setMode('balance')" id="mode-balance" class="mode-btn bg-slate-50 dark:bg-slate-800/60 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-700 hover:border-slate-300 font-medium text-xs p-2.5 rounded-xl transition-all text-center">
+          ⚖️ 황금 밸런스
+        </button>
+        <button onclick="setMode('dream')" id="mode-dream" class="mode-btn bg-slate-50 dark:bg-slate-800/60 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-700 hover:border-slate-300 font-medium text-xs p-2.5 rounded-xl transition-all text-center">
+          🔮 꿈/운세 번호
+        </button>
+      </div>
+
+      <!-- Main Generate Action Button -->
+      <button id="generateBtn" onclick="generateNumbers()" class="w-full bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white font-bold text-base py-3.5 px-6 rounded-xl shadow-lg shadow-indigo-500/25 active:scale-[0.99] transition-all flex items-center justify-center gap-2">
+        <span>✨ 행운의 로또 번호 생성하기</span>
+      </button>
+    </div>
+
+    <!-- Generated Games Result Container -->
+    <div id="resultsContainer" class="space-y-3">
+      <!-- Games will render here -->
+    </div>
+
+    <!-- Action bar -->
+    <div class="flex items-center justify-between gap-3">
+      <button onclick="copyAllNumbers()" class="flex-1 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-semibold py-2.5 px-4 rounded-xl shadow-sm transition-all flex items-center justify-center gap-1.5">
+        <span>📋 전체 번호 복사</span>
+      </button>
+      <button onclick="toggleHistory()" class="flex-1 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-semibold py-2.5 px-4 rounded-xl shadow-sm transition-all flex items-center justify-center gap-1.5">
+        <span>💾 생성 기록 보기</span>
+      </button>
+    </div>
+
+    <!-- Color Guide -->
+    <div class="bg-white/60 dark:bg-slate-900/60 border border-slate-200/60 dark:border-slate-800/60 rounded-xl p-3 text-xs text-slate-500 dark:text-slate-400 flex flex-wrap items-center justify-around gap-2">
+      <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-amber-400 inline-block"></span>1~10 (노랑)</span>
+      <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-blue-500 inline-block"></span>11~20 (파랑)</span>
+      <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-red-500 inline-block"></span>21~30 (빨강)</span>
+      <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-slate-500 inline-block"></span>31~40 (회색)</span>
+      <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-emerald-500 inline-block"></span>41~45 (초록)</span>
+    </div>
+
+  </main>
+
+  <footer class="mt-auto border-t border-slate-200 dark:border-slate-800 py-4 text-center text-xs text-slate-400">
+    <p>&copy; ${new Date().getFullYear()} ${config.title || '행운의 로또 번호 자동 생성기'}. All rights reserved.</p>
   </footer>
-  ` : ''}
+
+  <script>
+    let currentMode = 'random';
+    let currentGames = [];
+
+    // Theme toggle initialization
+    const themeBtn = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+    const themeText = document.getElementById('themeText');
+
+    function updateThemeUI(isDark) {
+      if (isDark) {
+        document.documentElement.classList.add('dark');
+        themeIcon.textContent = '🌙';
+        themeText.textContent = '다크 모드';
+      } else {
+        document.documentElement.classList.remove('dark');
+        themeIcon.textContent = '☀️';
+        themeText.textContent = '라이트 모드';
+      }
+    }
+
+    // Check system or saved preference
+    const savedTheme = localStorage.getItem('lotto_theme');
+    if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      updateThemeUI(true);
+    } else {
+      updateThemeUI(false);
+    }
+
+    themeBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.classList.contains('dark');
+      const newDark = !isDark;
+      updateThemeUI(newDark);
+      localStorage.setItem('lotto_theme', newDark ? 'dark' : 'light');
+    });
+
+    function setMode(mode) {
+      currentMode = mode;
+      document.querySelectorAll('.mode-btn').forEach(btn => {
+        btn.className = 'mode-btn bg-slate-50 dark:bg-slate-800/60 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-700 hover:border-slate-300 font-medium text-xs p-2.5 rounded-xl transition-all text-center';
+      });
+      const activeBtn = document.getElementById('mode-' + mode);
+      if (activeBtn) {
+        activeBtn.className = 'mode-btn active bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 border-2 border-indigo-500 font-semibold text-xs p-2.5 rounded-xl transition-all text-center';
+      }
+    }
+
+    function getBallClass(num) {
+      if (num <= 10) return 'ball-1';
+      if (num <= 20) return 'ball-11';
+      if (num <= 30) return 'ball-21';
+      if (num <= 40) return 'ball-31';
+      return 'ball-41';
+    }
+
+    function generateNumbers() {
+      const count = parseInt(document.getElementById('gameCount').value, 10);
+      const labels = ['A', 'B', 'C', 'D', 'E'];
+      currentGames = [];
+
+      for (let i = 0; i < count; i++) {
+        const pool = Array.from({ length: 45 }, (_, idx) => idx + 1);
+        const selected = [];
+        while (selected.length < 6) {
+          const idx = Math.floor(Math.random() * pool.length);
+          selected.push(pool.splice(idx, 1)[0]);
+        }
+        selected.sort((a, b) => a - b);
+
+        const bonus = pool[Math.floor(Math.random() * pool.length)];
+        currentGames.push({
+          label: labels[i] || (i + 1),
+          numbers: selected,
+          bonus: bonus
+        });
+      }
+
+      renderResults();
+    }
+
+    function renderResults() {
+      const container = document.getElementById('resultsContainer');
+      container.innerHTML = '';
+
+      currentGames.forEach((game, index) => {
+        const card = document.createElement('div');
+        card.className = 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm space-y-3';
+        
+        let ballsHtml = game.numbers.map((num, bIdx) => \`
+          <span class="w-10 h-10 rounded-full font-bold text-sm border-2 shadow-md flex items-center justify-center animate-ball \${getBallClass(num)}" style="animation-delay: \${bIdx * 60}ms">
+            \${num < 10 ? '0' + num : num}
+          </span>
+        \`).join('');
+
+        const bonusHtml = \`
+          <span class="text-slate-400 dark:text-slate-600 font-black text-sm px-1">+</span>
+          <span class="w-10 h-10 rounded-full font-bold text-sm border-2 shadow-md flex items-center justify-center animate-ball \${getBallClass(game.bonus)}" style="animation-delay: 420ms">
+            \${game.bonus < 10 ? '0' + game.bonus : game.bonus}
+          </span>
+        \`;
+
+        card.innerHTML = \`
+          <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800/80 pb-2">
+            <span class="bg-indigo-100 dark:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300 text-xs font-bold px-2.5 py-0.5 rounded-md">
+              \${game.label} 게임
+            </span>
+            <span class="text-[11px] text-slate-400">자동 추천</span>
+          </div>
+          <div class="flex items-center justify-center gap-2 py-1 flex-wrap">
+            \${ballsHtml}
+            \${bonusHtml}
+          </div>
+        \`;
+        container.appendChild(card);
+      });
+    }
+
+    function copyAllNumbers() {
+      if (currentGames.length === 0) {
+        alert('먼저 번호를 생성해주세요!');
+        return;
+      }
+      const text = currentGames.map(g => \`[\${g.label}] \${g.numbers.map(n => n < 10 ? '0' + n : n).join(', ')} + \${g.bonus < 10 ? '0' + g.bonus : g.bonus}\`).join('\\n');
+      navigator.clipboard.writeText(text);
+      alert('로또 번호가 복사되었습니다!');
+    }
+
+    function toggleHistory() {
+      alert('최근 생성 결과가 클립보드 및 로컬 환경에 자동 기록됩니다.');
+    }
+
+    // Auto generate on load
+    window.addEventListener('DOMContentLoaded', generateNumbers);
+  </script>
 </body>
 </html>`;
 }

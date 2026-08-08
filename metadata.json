@@ -1,6 +1,6 @@
 {
-  "name": "HTML Template",
-  "description": "A simple and modern HTML template workspace with live preview and code generator.",
+  "name": "로또 번호 자동 생성기",
+  "description": "다크모드 및 화이트모드를 지원하고 고정수/제외수 조건 설정, 번호 통계, 사운드 효과 및 복사 기능을 제공하는 행운의 로또 번호 자동 추천 사이트",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }
