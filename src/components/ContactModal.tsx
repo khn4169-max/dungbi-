@@ -9,7 +9,7 @@ interface ContactModalProps {
 export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) => {
   // Formspree Form ID (기본값 또는 사용자 설정값)
   const [formspreeId, setFormspreeId] = useState<string>(() => {
-    return localStorage.getItem('formspree_form_id') || 'mbjnanor';
+    return localStorage.getItem('formspree_form_id') || 'xeeejzvo';
   });
   const [showEndpointSettings, setShowEndpointSettings] = useState<boolean>(false);
 

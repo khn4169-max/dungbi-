@@ -282,7 +282,7 @@ export function generateHtmlTemplate(config: TemplateConfig): string {
       event.preventDefault();
       const statusEl = document.getElementById('contactStatus');
       const submitBtn = document.getElementById('contactSubmitBtn');
-      const formId = document.getElementById('formspreeIdInput').value.trim() || 'mbjnanor';
+      const formId = document.getElementById('formspreeIdInput').value.trim() || 'xeeejzvo';
 
       statusEl.className = 'text-xs p-2.5 rounded-xl bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300';
       statusEl.innerText = '전송 중입니다...';
@@ -336,7 +336,7 @@ export function generateHtmlTemplate(config: TemplateConfig): string {
 
         <div class="text-[11px] bg-slate-50 dark:bg-slate-800 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700">
           <label class="font-bold block mb-1">Formspree ID 설정</label>
-          <input type="text" id="formspreeIdInput" value="mbjnanor" placeholder="예: mbjnanor" class="w-full p-1.5 text-xs rounded border border-slate-300 dark:border-slate-600 dark:bg-slate-900" />
+          <input type="text" id="formspreeIdInput" value="xeeejzvo" placeholder="예: xeeejzvo" class="w-full p-1.5 text-xs rounded border border-slate-300 dark:border-slate-600 dark:bg-slate-900" />
         </div>
 
         <div class="grid grid-cols-2 gap-2">
