@@ -1,0 +1,6 @@
+{
+  "name": "HTML Template",
+  "description": "A simple and modern HTML template workspace with live preview and code generator.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
